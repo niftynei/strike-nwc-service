@@ -178,6 +178,50 @@ const handleMakeInvoiceRequest = async (nwcRequestContent) => {
   }
 };
 
+const handleGetInfoRequest = async (nwcRequestContent) => {
+
+    const result = {
+      alias: "beepbeep",
+      color: "F54927",
+      pubkey: "03b428ba4b48b524f1fa929203ddc2f0971c2077c2b89bb5b22fd83ed82ac2f7e1",
+      network: "mainnet",
+      block_height: 1,
+      block_hash: "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+      methods: ["pay_invoice", "make_invoice", "lookup_invoice", "get_info", "list_transactions", "get_balance"],
+      notifications: [],
+    };
+
+    return result;
+}
+
+const handleGetBalance = async (nwcRequestContent) => {
+
+    const result = {
+        balance: 5000000000,
+    };
+
+    return result;
+}
+
+const handleListTransactions = async (nwcRequestContent) => {
+
+    const result = {
+      transactions: [
+              {
+                "type": "incoming",
+                "state": "settled",
+                "payment_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+                "amount": 10101,
+                "fees_paid": 123,
+                "created_at": 1756994769,
+                "metadata": {}
+        },
+      ],
+    };
+
+    return result;
+}
+
 const handleLookupInvoiceRequest = async (nwcRequestContent) => {
   const { invoice } = nwcRequestContent.params;
   const cachedInvoiceResult = cachedInvoiceResults[invoice];
@@ -213,6 +257,12 @@ const handleNwcRequest = async (relay, event) => {
       result = await handleMakeInvoiceRequest(nwcRequestContent);
     } else if (nwcRequestContent.method === "lookup_invoice") {
       result = await handleLookupInvoiceRequest(nwcRequestContent);
+    } else if (nwcRequestContent.method === "get_info") {
+      result = await handleGetInfoRequest(nwcRequestContent);
+    } else if (nwcRequestContent.method === "list_transactions") {
+      result = await handleListTransactions(nwcRequestContent);
+    } else if (nwcRequestContent.method === "get_balance") {
+      result = await handleGetBalance(nwcRequestContent);
     } else {
       errorCode = NOT_IMPLEMENTED;
     }
